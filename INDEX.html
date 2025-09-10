@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventSphere</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+    header { background: #4f46e5; color: white; padding: 1rem; }
+    header h1 { margin: 0; }
+    nav { margin-top: 0.5rem; }
+    nav button { margin-right: 0.5rem; padding: 0.3rem 0.6rem; border: none; border-radius: 4px; cursor: pointer; }
+    main { padding: 1rem; }
+    .card { background: white; padding: 1rem; margin: 0.5rem 0; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .btn { padding: 0.4rem 0.8rem; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-primary { background: #4f46e5; color: white; }
+    .btn-danger { background: #dc2626; color: white; }
+    .hidden { display: none; }
+    .input { width: 100%; padding: 0.4rem; margin: 0.3rem 0; border: 1px solid #ccc; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EventSphere</h1>
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('events')">Events</button>
+      <button onclick="showPage('create')">Create Event</button>
+      <button onclick="showPage('auth')" id="authBtn">Login / Signup</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page">
+      <h2>Welcome to EventSphere</h2>
+      <p>Browse upcoming events and register easily.</p>
+    </section>
+
+    <section id="events" class="page hidden">
+      <h2>Upcoming Events</h2>
+      <div id="eventsList"></div>
+    </section>
+
+    <section id="create" class="page hidden">
+      <h2>Create Event</h2>
+      <form id="createForm">
+        <input class="input" type="text" id="eventTitle" placeholder="Title" required>
+        <textarea class="input" id="eventDesc" placeholder="Description" required></textarea>
+        <input class="input" type="datetime-local" id="eventDate" required>
+        <input class="input" type="text" id="eventLocation" placeholder="Location">
+        <button class="btn btn-primary" type="submit">Create</button>
+      </form>
+    </section>
+
+    <section id="auth" class="page hidden">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input class="input" type="email" id="loginEmail" placeholder="Email" required>
+        <input class="input" type="password" id="loginPass" placeholder="Password" required>
+        <button class="btn btn-primary" type="submit">Login</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const events = [
+      { id: 1, title: "Intro to HTML", description: "Learn basics of HTML.", date: "2025-09-20T10:00", location: "Hall A" },
+      { id: 2, title: "Football Match", description: "College sports event.", date: "2025-09-25T15:00", location: "Main Ground" }
+    ];
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'events') renderEvents();
+    }
+
+    function renderEvents() {
+      const list = document.getElementById('eventsList');
+      list.innerHTML = '';
+      events.forEach(ev => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h3>${ev.title}</h3>
+          <p>${ev.description}</p>
+          <p><b>Date:</b> ${new Date(ev.date).toLocaleString()}</p>
+          <p><b>Location:</b> ${ev.location}</p>
+          <button class="btn btn-primary" onclick="alert('Registered for ${ev.title}')">Register</button>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById('createForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newEvent = {
+        id: events.length + 1,
+        title: document.getElementById('eventTitle').value,
+        description: document.getElementById('eventDesc').value,
+        date: document.getElementById('eventDate').value,
+        location: document.getElementById('eventLocation').value
+      };
+      events.push(newEvent);
+      alert('Event created!');
+      showPage('events');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Login successful!');
+      document.getElementById('authBtn').innerText = 'Logout';
+      showPage('home');
+    });
+
+    // default page
+    showPage('home');
+  </script>
+</body>
+</html>
